@@ -1,0 +1,46 @@
+[
+  {
+    "alert_id": "ALT-C41833",
+    "incident_id": "INC-D6CABCD3",
+    "timestamp": "2026-11-25T20:38:09.331468+00:00",
+    "severity": "CRITICAL",
+    "title": "Voice Cloning Impersonation Attempt (CRITICAL)",
+    "message": "High confidence synthetic voice (99.8% threat score) blocked.",
+    "acknowledged": false,
+    "_id": "c6eddb0a-8c85-4eb3-82d5-0c52e9b11561",
+    "created_at": "2026-11-25T20:38:09.333204+00:00"
+  },
+  {
+    "alert_id": "ALT-CA5C8F",
+    "incident_id": "INC-0B33A557",
+    "timestamp": "2026-11-26T07:54:21.737189+00:00",
+    "severity": "HIGH",
+    "title": "Voice Cloning Impersonation Attempt (HIGH)",
+    "message": "High confidence synthetic voice (79.8% threat score) blocked.",
+    "acknowledged": false,
+    "_id": "ff75014a-eca5-4b4e-9c0b-de16548a3bf3",
+    "created_at": "2026-11-26T07:54:21.739202+00:00"
+  },
+  {
+    "alert_id": "ALT-7D4781",
+    "incident_id": "INC-7FEFBD3C",
+    "timestamp": "2026-11-26T07:55:00.542542+00:00",
+    "severity": "CRITICAL",
+    "title": "Voice Cloning Impersonation Attempt (CRITICAL)",
+    "message": "High confidence synthetic voice (99.8% threat score) blocked.",
+    "acknowledged": false,
+    "_id": "0699982d-ab4a-4014-a8a6-d7d2b57195aa",
+    "created_at": "2026-11-26T07:55:00.545273+00:00"
+  },
+  {
+    "alert_id": "ALT-78892B",
+    "incident_id": "INC-3F2FD4A1",
+    "timestamp": "2026-11-26T07:55:23.513651+00:00",
+    "severity": "CRITICAL",
+    "title": "Voice Cloning Impersonation Attempt (CRITICAL)",
+    "message": "High confidence synthetic voice (99.8% threat score) blocked.",
+    "acknowledged": false,
+    "_id": "240259a3-b986-466c-aed4-db9a37e47248",
+    "created_at": "2026-11-26T07:55:23.513651+00:00"
+  }
+]

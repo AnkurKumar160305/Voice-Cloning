@@ -1,0 +1,102 @@
+[
+  {
+    "_id": "INC-D6CABCD3",
+    "incident_id": "INC-D6CABCD3",
+    "timestamp": "2026-11-25T20:38:09.331468+00:00",
+    "severity": "CRITICAL",
+    "risk_score": 99.8,
+    "action_taken": "REJECT_AND_LOG_ATTACK",
+    "model_id": "model_b_cnn_bilstm_attn",
+    "prob_synthetic": 0.9975,
+    "confidence": 0.9975,
+    "claimed_identity": "executive_ceo_01",
+    "client_ip": "127.0.0.1",
+    "audio_filename": "test_synthetic.wav",
+    "risk_factors": [
+      "High LFCC variance indicates vocoder spectral modulation",
+      "Atypical spectral centroid frequency distribution",
+      "Speaker biometric mismatch for claimed identity: executive_ceo_01"
+    ],
+    "forensic_summary": {
+      "spectral_centroid": 442.19244384765625,
+      "bandwidth": 65.28286743164062,
+      "lfcc_variance": 937.3215942382812,
+      "duration": 3.0
+    },
+    "status": "OPEN",
+    "resolution_notes": null,
+    "created_at": "2026-11-25T20:38:09.331468+00:00"
+  },
+  {
+    "_id": "INC-0B33A557",
+    "incident_id": "INC-0B33A557",
+    "timestamp": "2026-11-26T07:54:21.737189+00:00",
+    "severity": "HIGH",
+    "risk_score": 79.8,
+    "action_taken": "HOLD_AUTHENTICATION",
+    "model_id": "model_b_cnn_bilstm_attn",
+    "prob_synthetic": 0.7983,
+    "confidence": 0.7983,
+    "claimed_identity": "Unknown / Anonymous",
+    "client_ip": "127.0.0.1",
+    "audio_filename": "Dhun Saiyaara 320 Kbps.mp3",
+    "risk_factors": [],
+    "forensic_summary": {
+      "spectral_centroid": 1228.6529541015625,
+      "bandwidth": 1563.1217041015625,
+      "lfcc_variance": 20.920534133911133,
+      "duration": 3.0
+    },
+    "status": "OPEN",
+    "resolution_notes": null,
+    "created_at": "2026-11-26T07:54:21.737189+00:00"
+  },
+  {
+    "_id": "INC-7FEFBD3C",
+    "incident_id": "INC-7FEFBD3C",
+    "timestamp": "2026-11-26T07:55:00.542542+00:00",
+    "severity": "CRITICAL",
+    "risk_score": 99.8,
+    "action_taken": "REJECT_AND_LOG_ATTACK",
+    "model_id": "model_b_cnn_bilstm_attn",
+    "prob_synthetic": 0.9975,
+    "confidence": 0.9975,
+    "claimed_identity": "Unknown / Anonymous",
+    "client_ip": "127.0.0.1",
+    "audio_filename": "Narendra_Modi_-_Cheques_(Official_Audio)(128k).mp3",
+    "risk_factors": [],
+    "forensic_summary": {
+      "spectral_centroid": 1380.3734130859375,
+      "bandwidth": 1476.53857421875,
+      "lfcc_variance": 74.45024871826172,
+      "duration": 3.0
+    },
+    "status": "OPEN",
+    "resolution_notes": null,
+    "created_at": "2026-11-26T07:55:00.542542+00:00"
+  },
+  {
+    "_id": "INC-3F2FD4A1",
+    "incident_id": "INC-3F2FD4A1",
+    "timestamp": "2026-11-26T07:55:23.513651+00:00",
+    "severity": "CRITICAL",
+    "risk_score": 99.8,
+    "action_taken": "REJECT_AND_LOG_ATTACK",
+    "model_id": "model_b_cnn_bilstm_attn",
+    "prob_synthetic": 0.9976,
+    "confidence": 0.9976,
+    "claimed_identity": "Unknown / Anonymous",
+    "client_ip": "127.0.0.1",
+    "audio_filename": "02 O Saathi - Baaghi 2.mp3",
+    "risk_factors": [],
+    "forensic_summary": {
+      "spectral_centroid": 1580.6944580078125,
+      "bandwidth": 1951.5059814453125,
+      "lfcc_variance": 16.608068466186523,
+      "duration": 3.0
+    },
+    "status": "OPEN",
+    "resolution_notes": null,
+    "created_at": "2026-11-26T07:55:23.513651+00:00"
+  }
+]

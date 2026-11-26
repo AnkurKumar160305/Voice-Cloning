@@ -1,0 +1,2 @@
+accuracy,precision,recall,f1_score,specificity,sensitivity,balanced_accuracy,mcc,cohens_kappa,roc_auc,pr_auc,far,frr,eer,log_loss,brier_score
+0.0,0.0,0.0,0.0,0.0,0.0,0.0,-1.0,-0.8824,0.0,0.4416,1.0,1.0,1.0,1.8395,0.5639

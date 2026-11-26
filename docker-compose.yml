@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  voiceshield-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voiceshield_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - DATABASE_NAME=voice_cloning_security
+      - SECRET_KEY=super-secret-cybersecurity-deepfake-key-change-in-prod-2026
+    depends_on:
+      - mongodb
+    volumes:
+      - ./backend/data:/app/backend/data
+      - ./backend/checkpoints:/app/backend/checkpoints
+      - ./backend/reports:/app/backend/reports
+
+  mongodb:
+    image: mongo:7.0
+    container_name: voiceshield_mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
