@@ -1,4 +1,0 @@
-model_id,name,accuracy,f1_score,eer,roc_auc,latency_ms
-model_a_cnn_mfcc,Model A: Baseline CNN + MFCC,0.375,0.0,0.5,0.8333,1.63
-model_b_cnn_bilstm_attn,Model B: CNN + BiLSTM + Attention (Proposed Primary),1.0,1.0,0.0,1.0,3.06
-model_c_wav2vec2,Model C: Wav2Vec2 / Audio Transformer,0.0,0.0,1.0,0.0,22.62

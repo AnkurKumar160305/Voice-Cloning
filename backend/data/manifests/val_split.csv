@@ -1,4 +1,0 @@
-file_path,filename,label,label_name,speaker_id,generator,duration,samplerate,channels,dataset,split
-D:\VoiceCloning\backend\data\sample_dataset\bonafide\speaker_07\speaker_07_utt_016.wav,speaker_07_utt_016.wav,0,bonafide,speaker_07,human,3.0,16000,1,VoiceShield_Benchmark_v1,val
-D:\VoiceCloning\backend\data\sample_dataset\bonafide\speaker_07\speaker_07_utt_006.wav,speaker_07_utt_006.wav,0,bonafide,speaker_07,human,3.0,16000,1,VoiceShield_Benchmark_v1,val
-D:\VoiceCloning\backend\data\sample_dataset\bonafide\speaker_07\speaker_07_utt_026.wav,speaker_07_utt_026.wav,0,bonafide,speaker_07,human,3.0,16000,1,VoiceShield_Benchmark_v1,val
