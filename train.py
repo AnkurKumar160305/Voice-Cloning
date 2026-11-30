@@ -115,7 +115,9 @@ def calibrate_threshold_on_dev(
     for thresh in np.linspace(0.20, 0.80, 61):
         preds = (y_prob_arr >= thresh).astype(int)
         score = float(f1_score(y_true_arr, preds, pos_label=1, zero_division=0))
-        if score > best_f1:
+        if score > best_f1 or (
+            score == best_f1 and abs(float(thresh) - 0.50) < abs(best_thresh - 0.50)
+        ):
             best_f1 = score
             best_thresh = float(thresh)
 
@@ -194,7 +196,7 @@ def main() -> int:
     print(f"[VOICEGUARD] Class weights [bonafide, spoof]: {class_weights.tolist()}")
 
     train_loader = DataLoader(
-        ASVspoofDataset(train_records), batch_size=args.batch_size, shuffle=True, num_workers=0
+        ASVspoofDataset(train_records, augment=True), batch_size=args.batch_size, shuffle=True, num_workers=0
     )
     dev_loader = DataLoader(
         ASVspoofDataset(dev_records), batch_size=args.batch_size, shuffle=False, num_workers=0

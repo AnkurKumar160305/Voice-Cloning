@@ -38,54 +38,73 @@ st.markdown(
     """
     <style>
     .stApp {
-        background-color: #0b1120;
+        background: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 45%, #060b18 100%);
         color: #e2e8f0;
     }
     section[data-testid="stSidebar"] { display: none; }
-    .vg-card {
-        background: linear-gradient(145deg, #111827, #1e293b);
+    .vg-hero {
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(49, 46, 129, 0.45));
+        border: 1px solid rgba(99, 102, 241, 0.45);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        border-radius: 16px;
+        padding: 1.4rem 1.6rem;
+        margin-bottom: 1rem;
+    }
+    div[data-testid="stMetric"] {
+        background: rgba(15, 23, 42, 0.85);
         border: 1px solid #334155;
         border-radius: 12px;
-        padding: 1.1rem 1.3rem;
-        margin-bottom: 1rem;
+        padding: 0.85rem 1rem;
+    }
+    div.stButton > button[kind="primary"] {
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        padding: 0.65rem 1.2rem;
+        box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
     }
     .vg-badge {
         display: inline-block;
-        padding: 0.28rem 0.7rem;
+        padding: 0.32rem 0.8rem;
         border-radius: 999px;
         font-size: 0.82rem;
         font-weight: 600;
         margin-right: 0.5rem;
+        margin-bottom: 0.35rem;
     }
     .vg-badge-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid #10b981; }
     .vg-badge-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid #f59e0b; }
     .vg-badge-err { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid #ef4444; }
     .vg-verdict-genuine {
-        background: rgba(16, 185, 129, 0.14);
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 78, 59, 0.25));
         border: 2px solid #10b981;
-        border-radius: 12px;
-        padding: 1.2rem;
+        border-radius: 14px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
     }
     .vg-verdict-synthetic {
-        background: rgba(239, 68, 68, 0.14);
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(127, 29, 29, 0.25));
         border: 2px solid #ef4444;
-        border-radius: 12px;
-        padding: 1.2rem;
+        border-radius: 14px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
     }
     .vg-verdict-uncertain {
-        background: rgba(245, 158, 11, 0.14);
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(120, 53, 15, 0.25));
         border: 2px solid #f59e0b;
-        border-radius: 12px;
-        padding: 1.2rem;
+        border-radius: 14px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
     }
     .vg-section-title {
         color: #93c5fd;
         font-size: 1.25rem;
         font-weight: 700;
-        border-bottom: 1px solid #1e293b;
-        padding-bottom: 0.4rem;
-        margin-top: 1.2rem;
-        margin-bottom: 0.9rem;
+        border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+        padding-bottom: 0.45rem;
+        margin-top: 1.4rem;
+        margin-bottom: 0.95rem;
     }
     </style>
     """,
@@ -155,11 +174,11 @@ def _resolve_audio_input(uploaded_file, recorded_audio) -> Tuple[Optional[bytes]
 # ==============================================================================
 st.markdown(
     """
-    <div class="vg-card">
-        <h1 style="margin:0; color:#f8fafc; font-size:2.0rem;">🛡️ VOICEGUARD AI</h1>
-        <p style="margin:0.35rem 0 0.8rem 0; color:#94a3b8; font-size:1.0rem;">
+    <div class="vg-hero">
+        <h1 style="margin:0; color:#f8fafc; font-size:2.1rem; letter-spacing:0.5px;">🛡️ VOICEGUARD AI</h1>
+        <p style="margin:0.4rem 0 0 0; color:#cbd5e1; font-size:1.02rem;">
             AI-Powered Real-Time Detection and Prevention of Voice Cloning Impersonation Attacks
-            Using Deep Learning (Mel-Spectrogram CNN), LangGraph &amp; RAG
+            Using Deep Learning (Mel-Spectrogram CNN), LangGraph ReAct Agent &amp; FAISS RAG
         </p>
     </div>
     """,
@@ -286,6 +305,14 @@ else:
     m1.metric("Prediction Confidence", f"{pred_res.confidence:.1f}%")
     m2.metric("Genuine Probability", f"{pred_res.genuine_prob * 100:.1f}%")
     m3.metric("Synthetic Probability", f"{pred_res.synthetic_prob * 100:.1f}%")
+
+    p1, p2 = st.columns(2)
+    with p1:
+        st.caption(f"Genuine Human Speech Score ({pred_res.genuine_prob * 100:.1f}%)")
+        st.progress(min(max(pred_res.genuine_prob, 0.0), 1.0))
+    with p2:
+        st.caption(f"AI-Generated / Cloned Score ({pred_res.synthetic_prob * 100:.1f}%)")
+        st.progress(min(max(pred_res.synthetic_prob, 0.0), 1.0))
 
     st.pyplot(plot_mel_spectrogram(pred_res.mel_spectrogram, pred_res.sample_rate), clear_figure=True)
 

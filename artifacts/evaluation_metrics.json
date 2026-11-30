@@ -3,18 +3,18 @@
   "precision": 1.0,
   "recall": 1.0,
   "f1_score": 1.0,
-  "threshold": 0.2,
-  "num_samples": 40,
+  "threshold": 0.51,
+  "num_samples": 28,
   "confusion_matrix": [
     [
-      20,
+      14,
       0
     ],
     [
       0,
-      20
+      14
     ]
   ],
-  "dataset": "Local Lightweight Acoustic Dataset",
-  "note": "These metrics reflect overall performance on the held-out Local Lightweight Acoustic Dataset evaluation partition, not the accuracy of an individual uploaded recording."
+  "dataset": "Real Human Speech (LibriSpeech) vs AI TTS Dataset",
+  "note": "These metrics reflect overall performance on the held-out Real Human Speech (LibriSpeech) vs AI TTS Dataset evaluation partition, not the accuracy of an individual uploaded recording."
 }
