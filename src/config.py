@@ -40,7 +40,7 @@ WINDOW_HOP_SECONDS = float(os.getenv("VOICEGUARD_WINDOW_HOP_SECONDS", "1.0"))
 WINDOW_HOP_SAMPLES = int(SAMPLE_RATE * WINDOW_HOP_SECONDS)
 
 # Initially supported audio formats (strict validation; no silent unsupported pass-through)
-SUPPORTED_EXTENSIONS = (".wav", ".flac")
+SUPPORTED_EXTENSIONS = (".wav", ".flac", ".mp3")
 
 # Minimum energy/duration thresholds for safe audio validation
 MIN_AUDIO_SECONDS = 0.25

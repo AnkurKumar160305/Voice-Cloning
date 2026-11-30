@@ -67,7 +67,7 @@ def test_long_audio_segmentation():
 def test_audio_validation_rejects_invalid_inputs():
     # Unsupported format
     with pytest.raises(AudioValidationError, match="Unsupported audio format"):
-        load_and_clean_audio(b"dummy", filename="clip.mp3")
+        load_and_clean_audio(b"dummy", filename="clip.ogg")
 
     # Corrupted bytes
     with pytest.raises(AudioValidationError, match="Failed to decode"):

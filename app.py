@@ -266,9 +266,9 @@ st.markdown('<div class="vg-section-title">1. Voice Input</div>', unsafe_allow_h
 col_up, col_mic = st.columns(2)
 with col_up:
     uploaded_file = st.file_uploader(
-        "Upload a voice recording (WAV or FLAC)",
-        type=["wav", "flac"],
-        help="Supported formats: .wav and .flac",
+        "Upload a voice recording (WAV, FLAC, or MP3)",
+        type=["wav", "flac", "mp3"],
+        help="Supported formats: .wav, .flac, and .mp3",
     )
 with col_mic:
     recorded_audio = st.audio_input("Or record your voice using a microphone")

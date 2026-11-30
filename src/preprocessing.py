@@ -5,12 +5,21 @@ Used identically across training, evaluation, and real-time/upload inference.
 from __future__ import annotations
 
 import io
+import os
 from pathlib import Path
 from typing import BinaryIO, List, Tuple, Union
 
 import librosa
 import numpy as np
 import soundfile as sf
+
+# Ensure ffmpeg from imageio-ffmpeg is discoverable for MP3 decoding
+_FFMPEG_EXE = None
+try:
+    import imageio_ffmpeg
+    _FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
+except Exception:
+    pass
 
 from src.config import (
     HOP_LENGTH,
@@ -42,6 +51,27 @@ def validate_extension(filename_or_path: Union[str, Path]) -> str:
     return ext
 
 
+def _convert_mp3_to_wav_bytes(raw_bytes: bytes) -> bytes:
+    """Convert MP3 bytes to WAV bytes using the bundled ffmpeg from imageio-ffmpeg."""
+    import subprocess
+    if not _FFMPEG_EXE:
+        raise AudioValidationError(
+            "MP3 decoding requires ffmpeg. Install it with: pip install imageio-ffmpeg"
+        )
+    try:
+        result = subprocess.run(
+            [_FFMPEG_EXE, "-i", "pipe:0", "-f", "wav", "-acodec", "pcm_f32le", "pipe:1"],
+            input=raw_bytes,
+            capture_output=True,
+            timeout=30,
+        )
+        if result.returncode != 0:
+            raise AudioValidationError(f"ffmpeg MP3 decode failed: {result.stderr[:200]}")
+        return result.stdout
+    except subprocess.TimeoutExpired:
+        raise AudioValidationError("MP3 decoding timed out.")
+
+
 def _read_raw_audio(source: AudioSource, filename: str | None = None) -> Tuple[np.ndarray, int]:
     """Read waveform and sample rate from a path, bytes, or file-like object."""
     if isinstance(source, (str, Path)):
@@ -69,6 +99,11 @@ def _read_raw_audio(source: AudioSource, filename: str | None = None) -> Tuple[n
 
     if not raw_bytes:
         raise AudioValidationError("Audio input is empty.")
+
+    # Convert MP3 to WAV in-memory via ffmpeg before decoding
+    ext = Path(filename).suffix.lower() if filename else ""
+    if ext == ".mp3":
+        raw_bytes = _convert_mp3_to_wav_bytes(raw_bytes)
 
     try:
         data, sr = sf.read(io.BytesIO(raw_bytes), dtype="float32", always_2d=False)
