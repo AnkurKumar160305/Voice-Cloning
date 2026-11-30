@@ -292,12 +292,13 @@ else:
 # ==============================================================================
 # SECTION 4: MODEL PERFORMANCE
 # ==============================================================================
-st.markdown('<div class="vg-section-title">3. Model Performance (Held-Out ASVspoof 2019 LA Eval)</div>', unsafe_allow_html=True)
+st.markdown('<div class="vg-section-title">3. Model Performance (Held-Out Test Set)</div>', unsafe_allow_html=True)
 
 if EVALUATION_METRICS_PATH.exists():
     metrics = json.loads(EVALUATION_METRICS_PATH.read_text(encoding="utf-8"))
     st.caption(
-        f"📌 **Scope Note:** {metrics.get('note', 'These metrics represent overall performance on the held-out evaluation set, not the accuracy of an individual recording.')} "
+        f"📌 **Dataset:** {metrics.get('dataset', 'Held-Out Eval')} | "
+        f"{metrics.get('note', 'These metrics represent overall performance on the held-out evaluation set, not the accuracy of an individual recording.')} "
         f"(Evaluated samples: **{metrics.get('num_samples', 'N/A'):,}**, Decision threshold: **{metrics.get('threshold', 0.5):.2f}**)"
     )
 
@@ -332,8 +333,12 @@ st.markdown('<div class="vg-section-title">4. AI Explanation &amp; Security Reco
 if rag_res is None:
     st.info("Analyze an audio sample to generate the LangGraph RAG explanation and security recommendation.")
 else:
-    mode_label = "Gemini API + FAISS RAG" if rag_res.get("explanation_mode") == "gemini" else "Deterministic Fallback + Knowledge Base"
-    st.caption(f"Explanation Engine: **{mode_label}** | Retrieval Status: **{rag_res.get('rag_status', 'N/A')}**")
+    mode_label = (
+        "Gemini ReAct Agent + FAISS RAG"
+        if rag_res.get("explanation_mode") == "gemini_react"
+        else "LangGraph ReAct Fallback + Knowledge Base"
+    )
+    st.caption(f"Agent: **{rag_res.get('agent_type', 'LangGraph ReAct Agent')}** | Mode: **{mode_label}** | Vector DB: **{rag_res.get('rag_status', 'N/A')}**")
 
     left_col, right_col = st.columns(2)
     with left_col:

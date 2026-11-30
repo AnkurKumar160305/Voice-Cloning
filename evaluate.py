@@ -31,7 +31,7 @@ from src.config import (
     CONFUSION_MATRIX_PATH,
     EVALUATION_METRICS_PATH,
 )
-from src.dataset import parse_protocol
+from src.dataset import load_dataset_splits
 from src.model import load_model_checkpoint
 from src.preprocessing import preprocess_for_inference
 
@@ -77,7 +77,13 @@ def save_confusion_matrix_plot(cm: np.ndarray, output_path=CONFUSION_MATRIX_PATH
 
 
 @torch.no_grad()
-def evaluate_records(model, records, threshold: float, device: torch.device) -> dict:
+def evaluate_records(
+    model,
+    records,
+    threshold: float,
+    device: torch.device,
+    dataset_name: str = "Held-Out Eval Set",
+) -> dict:
     """Evaluate recording-level predictions using overlapping window probability averaging."""
     y_true: List[int] = []
     y_pred: List[int] = []
@@ -117,9 +123,9 @@ def evaluate_records(model, records, threshold: float, device: torch.device) -> 
         "num_samples": len(y_true),
         "confusion_matrix": cm.tolist(),
         "classification_report": report,
-        "dataset": "ASVspoof 2019 LA (eval)",
+        "dataset": dataset_name,
         "note": (
-            "These metrics reflect overall performance on the held-out ASVspoof 2019 LA "
+            f"These metrics reflect overall performance on the held-out {dataset_name} "
             "evaluation partition, not the accuracy of an individual uploaded recording."
         ),
     }
@@ -134,18 +140,20 @@ def main() -> int:
 
     try:
         model, metadata = load_model_checkpoint(CHECKPOINT_PATH, device=device)
-        eval_records = parse_protocol("eval")
     except FileNotFoundError as exc:
         print(f"\n[ERROR] {exc}")
         return 1
 
+    _, _, eval_records, dataset_name = load_dataset_splits()
     if args.max_eval:
         eval_records = eval_records[: args.max_eval]
 
     threshold = float(metadata.get("threshold", 0.5))
-    print(f"[VOICEGUARD] Evaluating {len(eval_records)} recordings with threshold={threshold}...")
+    print(f"[VOICEGUARD] Evaluating {len(eval_records)} recordings ({dataset_name}) with threshold={threshold}...")
 
-    results = evaluate_records(model, eval_records, threshold=threshold, device=device)
+    results = evaluate_records(
+        model, eval_records, threshold=threshold, device=device, dataset_name=dataset_name
+    )
     cm = np.array(results["confusion_matrix"])
     report_text = results.pop("classification_report")
 

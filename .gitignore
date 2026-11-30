@@ -15,6 +15,7 @@ venv/
 # Large raw ASVspoof audio corpus (keep folder structure)
 data/ASVspoof2019_LA/*
 !data/ASVspoof2019_LA/.gitkeep
+data/sample_audio/
 
 # IDE & OS
 .vscode/

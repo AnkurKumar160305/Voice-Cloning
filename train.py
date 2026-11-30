@@ -34,7 +34,7 @@ from src.dataset import (
     AudioRecord,
     analyze_and_plot_distribution,
     compute_class_weights,
-    parse_protocol,
+    load_dataset_splits,
     verify_no_speaker_leakage,
 )
 from src.model import MelSpectrogramCNN
@@ -174,13 +174,8 @@ def main() -> int:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[VOICEGUARD] Using device: {device}")
 
-    try:
-        train_records = parse_protocol("train")
-        dev_records = parse_protocol("dev")
-        eval_records = parse_protocol("eval")
-    except FileNotFoundError as exc:
-        print(f"\n[ERROR] {exc}")
-        return 1
+    train_records, dev_records, eval_records, dataset_name = load_dataset_splits()
+    print(f"[VOICEGUARD] Loaded dataset: {dataset_name}")
 
     verify_no_speaker_leakage(train_records, dev_records, eval_records)
     print("[VOICEGUARD] Verified zero speaker leakage across train/dev/eval.")
@@ -250,7 +245,7 @@ def main() -> int:
                     "dev_loss": dev_loss,
                     "dev_acc": dev_acc,
                     "threshold": 0.50,
-                    "trained_on": "ASVspoof 2019 LA",
+                    "trained_on": dataset_name,
                 },
                 CHECKPOINT_PATH,
             )

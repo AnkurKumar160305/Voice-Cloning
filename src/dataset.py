@@ -14,10 +14,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import soundfile as sf
 import torch
 from torch.utils.data import Dataset
 
-from src.config import DATA_DIR, DATASET_DIST_PATH
+from src.config import BASE_DIR, DATA_DIR, DATASET_DIST_PATH, RANDOM_SEED, SAMPLE_RATE
 from src.preprocessing import preprocess_single_window
 
 LABEL_MAP = {"bonafide": 0, "spoof": 1}
@@ -203,3 +204,97 @@ class ASVspoofDataset(Dataset):
         rec = self.records[idx]
         mel = preprocess_single_window(rec.file_path)
         return torch.from_numpy(mel), torch.tensor(rec.label, dtype=torch.long)
+
+
+SAMPLE_DATA_DIR = BASE_DIR / "data" / "sample_audio"
+
+
+def _synthesize_clip(rng: np.random.Generator, is_spoof: bool, duration: float = 2.2) -> np.ndarray:
+    """Create a small 16 kHz acoustic waveform with distinct spectral characteristics."""
+    t = np.linspace(0, duration, int(SAMPLE_RATE * duration), endpoint=False)
+    f0 = float(rng.uniform(110.0, 220.0))
+
+    if not is_spoof:
+        # Natural-like speech proxy: pitch vibrato + formant envelope + soft breath noise
+        vibrato = 1.0 + 0.03 * np.sin(2 * np.pi * 5.0 * t)
+        phase = 2 * np.pi * np.cumsum(f0 * vibrato) / SAMPLE_RATE
+        sig = (
+            0.50 * np.sin(phase)
+            + 0.25 * np.sin(2.0 * phase + 0.3)
+            + 0.12 * np.sin(3.0 * phase + 0.7)
+        )
+        env = 0.6 + 0.4 * np.sin(2 * np.pi * rng.uniform(1.5, 3.0) * t)
+        noise = rng.normal(0.0, 0.025, size=len(t))
+        wave = sig * env + noise
+    else:
+        # Synthetic/vocoder proxy: rigid pitch + high-frequency metallic harmonics + frame buzz
+        phase = 2 * np.pi * f0 * t
+        sig = (
+            0.40 * np.sin(phase)
+            + 0.30 * np.sin(4.0 * phase)
+            + 0.25 * np.sin(9.0 * phase)
+            + 0.18 * np.sin(15.0 * phase)
+        )
+        frame_gate = np.where(np.sin(2 * np.pi * 25.0 * t) > -0.6, 1.0, 0.35)
+        wave = sig * frame_gate + rng.normal(0.0, 0.005, size=len(t))
+
+    peak = float(np.max(np.abs(wave))) or 1.0
+    return (0.8 * wave / peak).astype(np.float32)
+
+
+def load_or_create_sample_dataset(
+    sample_dir: Path = SAMPLE_DATA_DIR,
+) -> Tuple[List[AudioRecord], List[AudioRecord], List[AudioRecord]]:
+    """Create (if needed) and load a lightweight local WAV dataset (~10 MB, zero large downloads)."""
+    split_counts = {
+        "train": {"bonafide": 45, "spoof": 45},
+        "dev": {"bonafide": 15, "spoof": 15},
+        "eval": {"bonafide": 20, "spoof": 20},
+    }
+    rng = np.random.default_rng(RANDOM_SEED)
+
+    for split, counts in split_counts.items():
+        for cls_name, n_items in counts.items():
+            cls_dir = sample_dir / split / cls_name
+            cls_dir.mkdir(parents=True, exist_ok=True)
+            existing = sorted(cls_dir.glob("*.wav"))
+            if len(existing) < n_items:
+                for i in range(n_items):
+                    fpath = cls_dir / f"{split}_{cls_name}_{i:03d}.wav"
+                    if not fpath.exists():
+                        clip = _synthesize_clip(rng, is_spoof=(cls_name == "spoof"))
+                        sf.write(str(fpath), clip, SAMPLE_RATE, format="WAV")
+
+    splits: Dict[str, List[AudioRecord]] = {}
+    for split, counts in split_counts.items():
+        recs: List[AudioRecord] = []
+        for cls_name, label in LABEL_MAP.items():
+            cls_dir = sample_dir / split / cls_name
+            for idx, fpath in enumerate(sorted(cls_dir.glob("*.wav"))):
+                spk_id = f"{split}_spk_{idx % 5}"
+                recs.append(
+                    AudioRecord(
+                        speaker_id=spk_id,
+                        file_id=fpath.stem,
+                        system_id="local_demo",
+                        label=label,
+                        file_path=fpath,
+                    )
+                )
+        splits[split] = recs
+
+    return splits["train"], splits["dev"], splits["eval"]
+
+
+def load_dataset_splits(
+    data_dir: Path = DATA_DIR,
+) -> Tuple[List[AudioRecord], List[AudioRecord], List[AudioRecord], str]:
+    """Load ASVspoof 2019 LA if present, otherwise use the lightweight local dataset."""
+    try:
+        train_r = parse_protocol("train", data_dir)
+        dev_r = parse_protocol("dev", data_dir)
+        eval_r = parse_protocol("eval", data_dir)
+        return train_r, dev_r, eval_r, "ASVspoof 2019 LA"
+    except FileNotFoundError:
+        train_r, dev_r, eval_r = load_or_create_sample_dataset()
+        return train_r, dev_r, eval_r, "Local Lightweight Acoustic Dataset"
