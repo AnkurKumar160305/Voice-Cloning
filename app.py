@@ -106,6 +106,32 @@ st.markdown(
         margin-top: 1.4rem;
         margin-bottom: 0.95rem;
     }
+    .vg-mini-card {
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(99, 102, 241, 0.28);
+        border-radius: 12px;
+        padding: 0.75rem 0.95rem;
+        height: 100%;
+    }
+    .vg-mini-title {
+        color: #a5b4fc;
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+    }
+    .vg-mini-desc {
+        color: #94a3b8;
+        font-size: 0.78rem;
+        line-height: 1.35;
+    }
+    .vg-footer {
+        margin-top: 2.2rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid rgba(51, 65, 85, 0.6);
+        text-align: center;
+        color: #64748b;
+        font-size: 0.82rem;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -191,7 +217,7 @@ gemini_ready = bool(GEMINI_API_KEY)
 
 st.markdown(
     f"""
-    <div style="margin-bottom: 1.2rem;">
+    <div style="margin-bottom: 0.9rem;">
         <span class="vg-badge {'vg-badge-ok' if model_ready else 'vg-badge-err'}">
             CNN Model: {'Trained & Ready' if model_ready else 'Not Trained (Run train.py)'}
         </span>
@@ -205,6 +231,32 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+a1, a2, a3, a4 = st.columns(4)
+with a1:
+    st.markdown(
+        '<div class="vg-mini-card"><div class="vg-mini-title">1. Audio Pipeline</div>'
+        '<div class="vg-mini-desc">16 kHz mono, silence trim, zero-pad &amp; 128-bin Mel spectrogram</div></div>',
+        unsafe_allow_html=True,
+    )
+with a2:
+    st.markdown(
+        '<div class="vg-mini-card"><div class="vg-mini-title">2. Deep Learning CNN</div>'
+        '<div class="vg-mini-desc">4-block 2D CNN binary classifier with window probability averaging</div></div>',
+        unsafe_allow_html=True,
+    )
+with a3:
+    st.markdown(
+        '<div class="vg-mini-card"><div class="vg-mini-title">3. LangGraph ReAct Agent</div>'
+        '<div class="vg-mini-desc">Autonomous tool-calling agent grounding explanations in policy</div></div>',
+        unsafe_allow_html=True,
+    )
+with a4:
+    st.markdown(
+        '<div class="vg-mini-card"><div class="vg-mini-title">4. FAISS + Embeddings</div>'
+        '<div class="vg-mini-desc">all-MiniLM-L6-v2 semantic retrieval over security docs</div></div>',
+        unsafe_allow_html=True,
+    )
 
 # ==============================================================================
 # SECTION 2: VOICE INPUT
@@ -387,3 +439,8 @@ else:
     with st.expander(f"Retrieved Knowledge Snippets ({len(snippets)}) — Sources: {', '.join(sources) or 'None'}"):
         for i, snip in enumerate(snippets, start=1):
             st.markdown(f"**Snippet {i}:** {snip}")
+
+st.markdown(
+    '<div class="vg-footer">🛡️ VOICEGUARD AI — Academic Capstone Project | PyTorch Mel-CNN • LangGraph ReAct Agent • FAISS Vector DB • Streamlit</div>',
+    unsafe_allow_html=True,
+)
