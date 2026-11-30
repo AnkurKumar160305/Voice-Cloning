@@ -27,8 +27,13 @@ Copy `.env.example` to `.env` and set your Gemini API key (optional — determin
 cp .env.example .env
 ```
 
-### 3. Place the ASVspoof 2019 LA Dataset
-Download the official **ASVspoof 2019 Logical Access (LA)** dataset and place it in `data/ASVspoof2019_LA/`:
+### 3. Download & Configure the ASVspoof 2019 LA Dataset
+Run the helper script using `kagglehub`:
+```bash
+python download_dataset.py
+```
+This downloads `awsaf49/asvpoof-2019-dataset` and automatically sets `ASVSPOOF_LA_DIR` in `.env`.
+Alternatively, manually place the official **ASVspoof 2019 Logical Access (LA)** dataset in `data/ASVspoof2019_LA/`:
 ```text
 data/ASVspoof2019_LA/
 ├── ASVspoof2019_LA_cm_protocols/
